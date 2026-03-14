@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd.exe /c \"netsh advfirewall firewall show rule name=\"\"KidGuard Backend\"\"\")",
+      "Bash(powershell.exe -Command \"New-NetFirewallRule -DisplayName ''KidGuard Backend 4001'' -Direction Inbound -Protocol TCP -LocalPort 4001 -Action Allow\")",
+      "Bash(ipconfig)",
+      "Bash(cmd.exe /c \"FOR /F \"\"tokens=5\"\" %P IN \\(''netstat -ano ^| findstr :8081 ^| findstr LISTENING''\\) DO taskkill /PID %P /F\")",
+      "Bash(cmd.exe /c \"netstat -ano | findstr :8081\")",
+      "Bash(npx prisma:*)",
+      "Bash(curl -s http://localhost:4001/api/health)",
+      "Bash(npx tsc:*)",
+      "Bash(findstr \":808\")",
+      "Bash(taskkill /PID 44884 /F)",
+      "Bash(taskkill /PID 33744 /F)",
+      "Bash(cmd /c \"taskkill /PID 44884 /F && taskkill /PID 33744 /F\")",
+      "Bash(cmd /c \"netstat -ano | findstr :808\")",
+      "Bash(node -e \":*)",
+      "Bash(cmd /c \"netstat -ano | findstr :8083\")",
+      "Bash(cmd /c \"netstat -ano | findstr LISTEN | findstr :80\")",
+      "Bash(cmd /c \"netstat -ano | findstr LISTEN\")",
+      "Bash(cmd /c \"netstat -ano | findstr :8084\")",
+      "Bash(adb -s emulator-5554 reverse tcp:8081 tcp:8081)",
+      "Bash(adb -s emulator-5554 reverse tcp:4001 tcp:4001)",
+      "Bash(curl -s http://localhost:8081/status)",
+      "Bash(adb -s emulator-5554 reverse --list)",
+      "Bash(adb -s emulator-5554 shell am broadcast -a \"expo.modules.devlauncher.RELOAD\")",
+      "Bash(adb -s emulator-5554 shell am start -n com.kidguard.child/.MainActivity -d \"com.kidguard.child://expo-development-client/?url=http%3A%2F%2F192.168.0.171%3A8081\")",
+      "Bash(curl -s -X POST http://localhost:4001/api/device/pair -H \"Content-Type: application/json\" -d '{\"\"code\"\":\"\"DRBPFG\"\"}')",
+      "Bash(tasklist)",
+      "Bash(adb -s emulator-5554 shell \"wget -q -O - --post-data=''{\"\"code\"\":\"\"DRBPFG\"\"}'' --header=''Content-Type: application/json'' http://10.0.2.2:4001/api/device/pair 2>&1\")",
+      "Bash(adb -s emulator-5554 shell am start -n com.kidguard.child/.MainActivity -d \"com.kidguard.child://expo-development-client/?url=http%3A%2F%2Flocalhost%3A8081\")",
+      "Bash(curl -s http://localhost:4002/api/health)",
+      "Bash(node reset-device.js)",
+      "Bash(adb -s emulator-5554 reverse tcp:4002 tcp:4002)",
+      "Bash(adb -s emulator-5554 logcat -d)",
+      "Bash(git config:*)"
+    ],
+    "additionalDirectories": [
+      "d:\\Mobile app\\dashboard\\src\\app\\location",
+      "d:\\Mobile app\\dashboard\\src\\app\\internet"
+    ]
+  }
+}

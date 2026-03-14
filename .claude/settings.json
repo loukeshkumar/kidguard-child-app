@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(netstat -ano)",
+      "Bash(findstr \":4000\")",
+      "Bash(findstr \"LISTENING\")",
+      "Bash(taskkill /PID 43228 /F)",
+      "Bash(cmd.exe /c \"taskkill /PID 43228 /F\")",
+      "Bash(cmd.exe /c \"FOR /F \"\"tokens=5\"\" %P IN \\(''netstat -ano ^| findstr :4000 ^| findstr LISTENING''\\) DO taskkill /PID %P /F\")",
+      "Bash(cmd.exe /c \"netstat -ano | findstr :4000 | findstr LISTENING\")",
+      "Bash(cmd.exe /c \"wmic process where \"\"name=''node.exe''\"\" get ProcessId,CommandLine 2>nul\")",
+      "Bash(cmd.exe /c \"tasklist | findstr node\")",
+      "Bash(cmd.exe /c \"netstat -ano | findstr :4000\")"
+    ],
+    "additionalDirectories": [
+      "d:\\Mobile app",
+      "d:\\Mobile app\\dashboard\\src\\app\\rules",
+      "d:\\Mobile app\\dashboard\\src\\app\\rules\\[deviceId]"
+    ]
+  }
+}
